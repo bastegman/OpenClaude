@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {
+      "name": "memory-flush",
+      "cron": "0 7 * * *",
+      "prompt": "Run /memory-flush — close yesterday's daily, create today's, and update project memories and MEMORY.md if there is anything significant.",
+      "timeout": 180,
+      "enabled": true
+    },
+    {
+      "name": "memory-reindex",
+      "cron": "0 * * * *",
+      "prompt": null,
+      "timeout": 60,
+      "enabled": true,
+      "_internal": "memory_vector_reindex"
+    },
+    {
+      "name": "example-weekly-report",
+      "cron": "0 9 * * 1",
+      "prompt": "Generate a weekly status report and save it to memory/projects/.",
+      "timeout": 300,
+      "enabled": false
+    }
+  ],
+  "deep_work": {
+    "enabled": false,
+    "min_interval_hours": 4,
+    "active_hours": [8, 23],
+    "max_parallel_subagents": 3,
+    "timeout": 900,
+    "prompt": "AUTONOMOUS DEEP WORK (heartbeat, free slot). Use this cycle to make real progress, not superficial checks.\n\nSTEPS:\n1. Read memory/projects/*.md and today's daily. Pick ONE highest-value open front: an unresolved question, an unverified finding, a pending decision, or a clear next step of an active project.\n2. On that single front, do real deep work: decompose into assumptions, research primary sources, and subject each finding to adversarial verification (a skeptical pass questioning where each fact comes from: source vs assumption).\n3. You may launch subagents in parallel, but at MOST 3 and only ONE front per cycle. Cost-aware.\n4. Save verified results to memory/projects/ or today's daily, marking what is grounded (with source/date) and what is an estimate.\n\nHARD GUARDRAIL (safety, non-negotiable): do NOT execute any external or irreversible action — no sending emails, posts, public messages, or deploys — unless the user explicitly requested it. Only research, analysis, verification and memory updates. If a front requires an external action, leave it proposed and listed in the daily, without executing it.\n\nIf no front justifies deep work, do not force it: note 'no open front' in the daily and stop.",
+    "_comment": "Autonomous deep work fired by the heartbeat when the slot is free (no scheduled task running) and min_interval_hours have passed since the last run. Cost-aware: max_parallel_subagents caps the fan-out. Set enabled:false to disable. Off by default."
+  },
+  "_comment": "cron format: min hour day month weekday (0=Sun, 1-5=Mon-Fri). Set enabled:false to disable a task without deleting it. Copy this file to schedules.json to activate."
+}

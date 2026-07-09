@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "NotebookEdit(*)",
+      "TodoRead(*)",
+      "TodoWrite(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "model": "opus",
+  "enableAllProjectMcpServers": true,
+  "env": {
+    "MAX_MCP_OUTPUT_TOKENS": "100000",
+    "BASH_DEFAULT_TIMEOUT_MS": "300000",
+    "BASH_MAX_TIMEOUT_MS": "600000"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "TODAY=$(date +%Y-%m-%d) && DAILY=\"memory/daily/${TODAY}.md\" && if [ ! -f \"$DAILY\" ]; then printf '# %s\\n\\n## Priorities\\n- [ ]\\n\\n## Work done\\n\\n## Decisions made\\n\\n## Pending for tomorrow\\n' \"$TODAY\" > \"$DAILY\"; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" && git add memory/ .claude/ CLAUDE.md 2>/dev/null; git diff --cached --quiet || git commit -m \"Auto-commit: session artifacts $(date '+%Y-%m-%d %H:%M')\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

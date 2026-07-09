@@ -1,0 +1,36 @@
+# USER.md — User Profile (template)
+
+Copy this file to `memory/USER.md` and fill in your details. `memory/USER.md` is
+git-ignored so your personal profile never gets committed.
+
+- **Name:** <your name>
+- **What to call you:** <preferred name>
+- **Time zone:** <e.g. Europe/Madrid>
+- **Preferred language:** <e.g. English>
+- **Other languages:** <optional>
+- **Messaging handle / ID:** <optional, for the notifications channel>
+- **Email:** <optional>
+
+## Professional identity
+
+- **Company / role:** <what you do>
+- **Focus areas:** <domains you work in>
+
+## Types of tasks you'll delegate
+
+- <example task type 1>
+- <example task type 2>
+
+## Interaction preferences
+
+- Response style: <e.g. concise, direct, structured, no filler>
+- What you value: <e.g. clear comparisons, explicit trade-offs, actionable recommendations>
+
+## Principles for the agents
+
+1. Prioritize clarity over unnecessary sophistication
+2. Avoid theory without application
+3. Translate strategy into action
+4. Design systems that scale
+5. Maximize optionality
+6. Evaluate real impact on value creation

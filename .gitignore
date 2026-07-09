@@ -1,0 +1,45 @@
+# Secrets — NEVER commit
+.env
+.env.*
+
+# Personal / local config
+CLAUDE.local.md
+.claude/settings.local.json
+memory/USER.md
+memory/MEMORY.md
+
+# Active memory content (keep the folders, ignore the contents)
+memory/daily/*
+!memory/daily/.gitkeep
+memory/projects/*
+!memory/projects/.gitkeep
+
+# Agent memory (auto-generated)
+.claude/agents/*/memory/
+
+# Runtime state
+schedules.json
+openclaude.db
+logs/
+heartbeat-status.json
+health.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+.tmp_*
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# launchd instantiated (generated from template)
+*.plist
+!templates/*.plist.template
