@@ -2,7 +2,36 @@
 
 A multi-agent "chief of staff" framework for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). One orchestrator agent routes work to a team of specialized subagents, backed by a persistent memory protocol and a lightweight background daemon.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-8A2BE2.svg)](https://docs.anthropic.com/en/docs/claude-code)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+
 > Provider-agnostic and personal-data-free. This is a template — wire it to your own tools and profile.
+
+## How it works
+
+```mermaid
+flowchart TD
+    U([Request]) --> O{Orchestrator<br/>chief of staff}
+    O -->|clear owner?| D[Delegate to subagent]
+    O -->|no owner / trivial| X[Execute directly]
+    D --> BE[Backend Engineer]
+    D --> FD[Frontend Designer]
+    D --> RA[Research Analyst]
+    D --> DA[Data Analyst]
+    D --> CO[Comms / Outreach]
+    BE & FD & RA & DA & CO --> V{Adversarial<br/>verification}
+    V -->|fails| D
+    V -->|passes| S[Synthesize + report]
+    X --> S
+    S --> M[(memory/)]
+    S --> U
+    Daemon[[Background daemon]] -.->|scheduled / anomaly| O
+    M -.->|source of truth| O
+```
+
+The orchestrator plans, delegates by owner, has findings challenged by a fresh-context verifier, and only then synthesizes — writing anything durable to `memory/`. The daemon runs mechanical checks and fires scheduled prompts; it never reasons.
 
 ## What it is
 
@@ -94,6 +123,10 @@ Memory
 - [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code)
 - Python 3.10+ (for the daemon and memory index)
 - macOS for the launchd installer (the daemon itself is cross-platform; adapt the service wrapper for Linux)
+
+## Contributing
+
+Issues and PRs are welcome — new subagents, skills, a Linux service wrapper for the daemon, or memory-protocol improvements are all good places to start. Keep the framework provider-agnostic and free of personal data.
 
 ## License
 
